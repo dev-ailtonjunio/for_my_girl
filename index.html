@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Aniversário ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#7a1f1f; /* vermelho vinho */
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  padding:50px 25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  opacity:0;
+  transition:opacity 0.6s ease;
+  pointer-events:none;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+h1,h2{
+  font-family:'Playfair Display', serif;
+  font-size:34px;
+  line-height:1.4;
+  margin:0;
+}
+
+.text{
+  font-size:22px;
+  line-height:1.8;
+  margin-top:20px;
+}
+
+button{
+  width:100%;
+  padding:18px;
+  font-size:20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#7a1f1f;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:active{
+  transform:scale(0.97);
+}
+
+.hidden{
+  display:none;
+  margin-top:20px;
+  font-size:24px;
+}
+
+.typing{
+  font-size:22px;
+  line-height:1.8;
+}
+
+.cake{
+  font-size:150px;
+  text-align:center;
+}
+
+.confetti{
+  position:absolute;
+  font-size:55px;
+  animation:boom 3s ease forwards;
+}
+
+@keyframes boom{
+  0%{transform:scale(0.5); opacity:1;}
+  100%{transform:translateY(-500px) scale(1.5); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Página 1 -->
+<div class="page active" id="p1">
+  <div>
+    <h1>sabe que dia é hoje?</h1>
+    <div style="margin-top:25px;">
+      <button onclick="revelar()">revelar</button>
+    </div>
+    <div id="msg1" class="hidden">é o seu dia minha vidaaaaa 🥰</div>
+  </div>
+  <button onclick="nextPage(2)">continuar</button>
+</div>
+
+<!-- Página 2 -->
+<div class="page" id="p2">
+  <div class="typing" id="text2"></div>
+  <button onclick="nextPage(3)">continuar</button>
+</div>
+
+<!-- Página 3 -->
+<div class="page" id="p3">
+  <div class="typing" id="text3"></div>
+  <button onclick="nextPage(4)">continuar</button>
+</div>
+
+<!-- Página 4 -->
+<div class="page" id="p4">
+  <div>
+    <div class="cake">🎂</div>
+    <div style="margin-top:30px;">
+      <button onclick="assoprar()">assopra velas</button>
+    </div>
+  </div>
+  <button onclick="nextPage(5)">continuar</button>
+</div>
+
+<!-- Página 5 -->
+<div class="page" id="p5">
+  <div>
+    <h2>não é um presente caro, mas foi feito com muito amor e carinho 🤍</h2>
+    <h1 style="margin-top:20px;">FELIZ ANIVERSÁRIO MINHA VIDA 🎉</h1>
+  </div>
+  <button onclick="window.location.href='https://youtu.be/LAKWX2ceSzY?si=QuBgfSKLLy_sKwVT'">
+    aperte aqui
+  </button>
+</div>
+
+<script>
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function revelar(){
+  document.getElementById('msg1').style.display='block';
+}
+
+function typeEffect(element,text,speed){
+  let i=0;
+  element.innerHTML="";
+  function typing(){
+    if(i<text.length){
+      element.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+const texto2="Hoje é o dia da garota mais incrível do mundo 🤍 Você é luz, é força, é carinho. Você é especial pra mim de um jeito que ninguém nunca foi. Seu sorriso muda meu dia completamente. Eu sou muito feliz por ter você na minha vida. Feliz aniversário, minha princesa 💖";
+
+const texto3="Eu te amo mais do que palavras conseguem explicar. Amo seu jeito, sua voz, seu abraço, sua existência. Você é a parte mais bonita da minha vida. Que seu novo ano venha cheio de sonhos realizados. Eu sempre vou estar aqui por você 🤍";
+
+typeEffect(document.getElementById("text2"),texto2,28);
+typeEffect(document.getElementById("text3"),texto3,28);
+
+function assoprar(){
+  const emojis=["🎊","🎈","🎉"];
+  for(let i=0;i<60;i++){
+    let span=document.createElement("span");
+    span.classList.add("confetti");
+    span.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left=Math.random()*100+"vw";
+    span.style.top=Math.random()*100+"vh";
+    document.body.appendChild(span);
+    setTimeout(()=>span.remove(),3000);
+  }
+}
+</script>
+
+</body>
+  </html>
